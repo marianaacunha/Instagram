@@ -41,7 +41,8 @@ const CaixaPilula: React.FC<{
   texto: number;
   subir?: number;
   escala?: number;
-}> = ({ g, fundo, texto, subir = 0, escala = 1 }) => (
+  corChave?: string;
+}> = ({ g, fundo, texto, subir = 0, escala = 1, corChave = CORES.dourado }) => (
   <div style={{ position: "absolute", display: "flex", justifyContent: "center", left: 0, right: 0, top: "50%", transform: "translateY(-50%)" }}>
     <div style={{ position: "relative", transform: `scale(${escala})` }}>
       <div
@@ -71,7 +72,7 @@ const CaixaPilula: React.FC<{
             key={i}
             style={
               pt.chave
-                ? { fontFamily: FONTE_TITULO, fontStyle: "italic", fontWeight: 600, fontSize: 76, color: CORES.dourado, lineHeight: 1 }
+                ? { fontFamily: FONTE_TITULO, fontStyle: "italic", fontWeight: 600, fontSize: 76, color: corChave, lineHeight: 1 }
                 : { fontFamily: FONTE_LEGENDA, fontWeight: 500, fontSize: 46, color: CORES.quasePreto }
             }
           >
@@ -85,9 +86,11 @@ const CaixaPilula: React.FC<{
 
 // Legenda do estilo A (pílula editorial, sem piscar).
 // `semLegenda`: trechos [de, ate] em que um elemento ocupa o lugar da legenda.
-export const LegendaPilula: React.FC<{ grupos: GrupoLegenda[]; semLegenda?: [number, number][] }> = ({
+// `corChave`: cor da palavra em destaque (dourado nos Reels, verde na série do Advento).
+export const LegendaPilula: React.FC<{ grupos: GrupoLegenda[]; semLegenda?: [number, number][]; corChave?: string }> = ({
   grupos,
   semLegenda = [],
+  corChave,
 }) => {
   const VISIVEIS = useMemo(() => legendasVisiveis(grupos, semLegenda), [grupos, semLegenda]);
   const t = useT();
@@ -107,18 +110,19 @@ export const LegendaPilula: React.FC<{ grupos: GrupoLegenda[]; semLegenda?: [num
     anterior =
       dt < TROCA * 2 ? (
         <CaixaPilula
+          corChave={corChave}
           g={prev}
           fundo={interpolate(dt, [TROCA, TROCA * 2], [1, 0], clamp)}
           texto={interpolate(dt, [0, 0.08], [1, 0], clamp)}
         />
       ) : null;
     atual = (
-      <CaixaPilula g={g} fundo={fundoNovo * saidaFim} texto={textoNovo * saidaFim} subir={interpolate(textoNovo, [0, 1], [6, 0])} />
+      <CaixaPilula corChave={corChave} g={g} fundo={fundoNovo * saidaFim} texto={textoNovo * saidaFim} subir={interpolate(textoNovo, [0, 1], [6, 0])} />
     );
   } else {
     const entra = interpolate(dt, [0, ENTRADA], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
     atual = (
-      <CaixaPilula g={g} fundo={entra * saidaFim} texto={entra * saidaFim} escala={interpolate(entra, [0, 1], [0.96, 1])} />
+      <CaixaPilula corChave={corChave} g={g} fundo={entra * saidaFim} texto={entra * saidaFim} escala={interpolate(entra, [0, 1], [0.96, 1])} />
     );
   }
   return (
