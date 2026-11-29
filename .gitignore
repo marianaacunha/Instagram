@@ -12,3 +12,4 @@ originais/*
 public/takes/
 !originais/*.md
 entregas/**/*.mp4
+entregas/*.zip
