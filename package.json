@@ -1,7 +1,7 @@
 {
-  "name": "reels-tmp",
+  "name": "meus-reels",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "Reels verticais 1080x1920 editados com o Claude",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -10,6 +10,9 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/layout-utils": "4.0.547",
+    "@remotion/media": "4.0.547",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.547"

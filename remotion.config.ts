@@ -11,3 +11,14 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+
+// Neste ambiente na nuvem o Chromium já vem instalado. No seu computador essa
+// pasta não existe e o Remotion baixa o navegador sozinho.
+import { existsSync } from "node:fs";
+if (existsSync("/opt/pw-browsers/chromium")) {
+  Config.setBrowserExecutable("/opt/pw-browsers/chromium");
+}
+
+// Render um quadro de cada vez: em paralelo, as legendas falhavam em quadros soltos
+// (piscavam). Mais lento, mas cada quadro sai igual à prévia.
+Config.setConcurrency(1);

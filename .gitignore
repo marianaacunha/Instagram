@@ -5,3 +5,10 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+entregas/*.mp4
+entregas/*.mov
+originais/*
+!originais/.gitkeep
+public/takes/
+!originais/*.md
+entregas/**/*.mp4
