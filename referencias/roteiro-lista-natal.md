@@ -8,7 +8,7 @@ Duração prevista: 35 a 45 s · Tom: amiga nutricionista, direta, leve, sem cul
 | 1 | Esta é a minha lista de Natal… versão nutricionista. | **Natal** | Lista em papel creme com laço bordô entra de baixo |
 | 2 | Primeiro: mais água, menos culpa. | **água** | ✓ "Mais água, menos culpa" |
 | 3 | Os legumes também vão à festa. Põe cor no prato. | **legumes** | ✓ "Legumes na festa" |
-| 4 | A fatia de bolo-rei? Come, aproveita e segue em frente. | **bolo-rei** | ✓ "Bolo-rei sem castigo" |
+| 4 | As rabanadas? Come, aproveita e segue em frente. | **rabanadas** | ✓ "Rabanadas sem castigo" |
 | 5 | Dormir mais. O sono também é nutrição. | **sono** | ✓ "Dormir mais" |
 | 6 | Depois da ceia, quinze minutos a caminhar. De preferência com boa conversa. | **caminhar** | ✓ "Caminhar depois da ceia" |
 | 7 | Repetir porque te apetece, não por obrigação. | **apetece** | ✓ "Ouvir a fome" |
