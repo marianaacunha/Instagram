@@ -249,7 +249,7 @@ export const AdventoDia1: React.FC = () => {
   const escala = fechando ? interpolate(s, [0, 1], [1, 0.5]) : 1;
   const subir = fechando ? interpolate(s, [0, 1], [0, -330]) : 0;
   const raio = fechando ? interpolate(s, [0, 1], [0, 46]) : 0;
-  const volMusica = interpolate(t, [0, 1, FIM_FALA, FIM_FALA + 0.4, DURACAO_TOTAL - 0.6, DURACAO_TOTAL], [0, 0.09, 0.09, 0.25, 0.25, 0], clamp);
+  const volMusica = interpolate(t, [0, 1, FIM_FALA, FIM_FALA + 0.4, DURACAO_TOTAL - 0.6, DURACAO_TOTAL], [0, 0.03, 0.03, 0.12, 0.12, 0], clamp);
   return (
     <AbsoluteFill style={{ backgroundColor: CORES.quasePreto }}>
       <Em de={M.fizeste} ate={DURACAO_TOTAL}>
