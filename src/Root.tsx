@@ -5,6 +5,8 @@ import { EstiloB } from "./previas/EstiloB";
 import { EstiloC } from "./previas/EstiloC";
 import { DURACAO } from "./previas/take";
 import { AdventoDia } from "./advento/AdventoDia";
+import { AdventoDia1 } from "./reels/advento-dia1/AdventoDia1";
+import { DURACAO_TOTAL as DURACAO_DIA1 } from "./reels/advento-dia1/dados";
 import { DURACAO_EXEMPLO, EXEMPLO_DIA1 } from "./advento/exemploDia1";
 import { Reels } from "./Reels";
 import { CalendarioAdvento } from "./reels/calendario/CalendarioAdvento";
@@ -31,6 +33,7 @@ export const RemotionRoot: React.FC = () => {
         {...base}
       />
       <Folder name="Advento-diario">
+        <Composition id="AdventoDia1" component={AdventoDia1} durationInFrames={Math.round(DURACAO_DIA1 * REELS.fps)} {...base} />
         <Composition
           id="AdventoDia1-Exemplo"
           component={AdventoDia}
