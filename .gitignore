@@ -13,3 +13,7 @@ public/takes/
 !originais/*.md
 entregas/**/*.mp4
 entregas/*.zip
+
+# Pastas de trabalho no Mac da Mariana (vídeos: não vão para o git)
+PARA EDITAR/
+PRONTOS/
