@@ -1,6 +1,6 @@
 // Stories "Advento Sem Extremos · Dia 1" com tema de Natal (versão completa).
 // Modelo da série (referencias/planeamento-dezembro.md) + janelinha a abrir, grinalda,
-// pinheirinho e cartão final com espaço para a sondagem. Tudo preso à fala (`quando`).
+// pinheirinho e cartão final. Tudo preso à fala (`quando`).
 import { Audio, Video } from "@remotion/media";
 import { AbsoluteFill, Freeze, interpolate, Sequence, spring, staticFile, useVideoConfig } from "remotion";
 import { CORES, FONTE_LEGENDA, FONTE_TITULO } from "../../identidade";
@@ -217,7 +217,7 @@ const Dica: React.FC = () => {
   );
 };
 
-// ---------- Fecho: o vídeo encolhe para um cartão; fica espaço para a sondagem ----------
+// ---------- Fecho: o vídeo encolhe para um cartão ----------
 const Pontinhos: React.FC = () => (
   <>
     {Array.from({ length: 30 }, (_, i) => (
@@ -230,7 +230,6 @@ const Fecho: React.FC = () => {
   const t = useT();
   const op = interpolate(t, [M.fizeste, M.fizeste + 0.3], [0, 1], clamp);
   const txt = usePopEm(M.fizeste + 0.2);
-  const caixa = usePopEm(FIM_FALA);
   return (
     <AbsoluteFill style={{ backgroundColor: NATAL.verde, opacity: op }}>
       <Pontinhos />
@@ -238,8 +237,6 @@ const Fecho: React.FC = () => {
         <div style={{ fontFamily: FONTE_LEGENDA, fontWeight: 600, fontSize: 28, letterSpacing: 8, color: NATAL.estrela }}>DIA 1 · ADVENTO SEM EXTREMOS</div>
         <div style={{ fontFamily: FONTE_TITULO, fontStyle: "italic", fontWeight: 500, fontSize: 96, color: NATAL.creme, marginTop: 6 }}>Fizeste hoje?</div>
       </div>
-      {/* Espaço para o sticker de sondagem (posto no Instagram) */}
-      <div style={{ position: "absolute", left: 190, right: 190, top: 1400, height: 200, borderRadius: 34, border: `3px dashed rgba(247,241,230,0.35)`, opacity: caixa }} />
     </AbsoluteFill>
   );
 };
