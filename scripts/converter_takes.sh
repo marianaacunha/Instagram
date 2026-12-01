@@ -14,7 +14,7 @@ for f in "$@"; do
     vf=""
   fi
   ffmpeg -hide_banner -loglevel error -y -i "$f" \
-    -vf "${vf}scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30" \
+    -vf "${vf}scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920" -r 30 \
     -c:v libx264 -crf 17 -preset medium -c:a aac -b:a 192k -movflags +faststart "$out" &
 done
 wait
