@@ -2,6 +2,7 @@
 # Converte takes do iPhone (HDR/HLG, 4K, rodados) para SDR 1080x1920 30 fps em public/takes/.
 # Uso: bash scripts/converter_takes.sh originais/IMG_0001.mov [originais/IMG_0002.mov ...]
 set -euo pipefail
+PATH="$PATH:$(cd "$(dirname "$0")" && pwd)/bin"  # ffmpeg do Remotion se não houver outro
 mkdir -p public/takes
 for f in "$@"; do
   n=$(basename "${f%.*}")

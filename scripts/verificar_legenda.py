@@ -2,11 +2,12 @@
 Uso: python3 -I scripts/verificar_legenda.py entregas/<reels>.mp4 [inicio_s fim_s]
 Mostra os quadros em que a pílula some no meio de um trecho em que estava visível.
 """
-import subprocess, sys
+import os, subprocess, sys
 import numpy as np
+FFMPEG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bin", "ffmpeg")  # sistema ou Remotion
 
 f = sys.argv[1]
-raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-vf", "crop=700:120:190:1400,scale=70:12,format=gray",
+raw = subprocess.run([FFMPEG, "-v", "error", "-i", f, "-vf", "crop=700:120:190:1400,scale=70:12,format=gray",
                       "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
 a = np.frombuffer(raw, dtype=np.uint8).reshape(-1, 12, 70)
 vis = (a > 215).mean(axis=(1, 2)) > 0.05
