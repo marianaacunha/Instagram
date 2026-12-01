@@ -11,8 +11,10 @@ FFMPEG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bin", "ffmpeg
 PROMPT = "Nutricionista em Portugal, português europeu."
 m = WhisperModel("medium", device="cpu", compute_type="int8")
 for f in sys.argv[1:]:
-    pcm = subprocess.run([FFMPEG, "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+    # WAV em vez de s16le: o ffmpeg do Remotion não tem o formato s16le. Salta o cabeçalho até "data".
+    wav = subprocess.run([FFMPEG, "-v", "error", "-i", f, "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", "-f", "wav", "-"],
                          capture_output=True, check=True).stdout
+    pcm = wav[wav.index(b"data") + 8:]
     a = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
     segs, _ = m.transcribe(a, language="pt", word_timestamps=True, initial_prompt=PROMPT)
     words, linhas = [], []

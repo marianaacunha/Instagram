@@ -8,7 +8,7 @@ FFMPEG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bin", "ffmpeg
 
 f = sys.argv[1]
 raw = subprocess.run([FFMPEG, "-v", "error", "-i", f, "-vf", "crop=700:120:190:1400,scale=70:12,format=gray",
-                      "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+                      "-c:v", "rawvideo", "-f", "image2pipe", "-"]  # image2pipe: o ffmpeg do Remotion não tem o formato rawvideo, capture_output=True, check=True).stdout
 a = np.frombuffer(raw, dtype=np.uint8).reshape(-1, 12, 70)
 vis = (a > 215).mean(axis=(1, 2)) > 0.05
 ini = int(float(sys.argv[2]) * 30) if len(sys.argv) > 2 else 0
