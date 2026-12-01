@@ -21,7 +21,7 @@ const M = {
   dor: quando("IMG_5614", "dor"),
   cansaco: quando("IMG_5614", "cansaço"),
   fome: quando("IMG_5614", "fome."),
-  fim4: INICIOS[7],
+  fim4: quando("IMG_5614", "fome.") + 1.3, // "fome" fica 1,3 s na tela
   otimo: quando("IMG_5616", "ótimo"),
   dica: quando("IMG_5617", "dica,"),
   fim6: INICIOS[10],
