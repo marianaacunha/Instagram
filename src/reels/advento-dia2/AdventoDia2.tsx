@@ -35,7 +35,7 @@ const M = {
   fim5: INICIOS[7],
   dica: quando("IMG_5649", "dica,"),
   fim6: INICIOS[8],
-  melhor: quando("IMG_5650", "melhor."),
+  melhor: quando("IMG_5650", "sopa"), // laço entra no "sopa" (o "ainda melhor" é logo antes do fecho)
   conta: quando("IMG_5651", "Conta-me,"),
 };
 
