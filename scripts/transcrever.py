@@ -21,7 +21,7 @@ for f in sys.argv[1:]:
     for s in segs:
         linhas.append(f"  [{s.start:.2f}-{s.end:.2f}] {s.text.strip()}")
         words += [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)} for w in s.words]
-    sil = subprocess.run([FFMPEG, "-hide_banner", "-i", f, "-af", "silencedetect=noise=-35dB:d=0.35", "-f", "null", "-"],
+    sil = subprocess.run([FFMPEG, "-hide_banner", "-i", f, "-vn", "-af", "silencedetect=noise=-35dB:d=0.35", "-c:a", "pcm_s16le", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
     pausas = re.findall(r"silence_(start|end): ([0-9.]+)", sil)
     print("==", f)
