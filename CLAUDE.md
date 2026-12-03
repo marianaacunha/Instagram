@@ -92,6 +92,10 @@ Exemplo aprovado: `src/reels/calendario/` + `src/capas/CapaCalendario.tsx`.
 - `python3 -P scripts/transcrever.py public/takes/*.mp4`: transcrição palavra por palavra.
 - `python3 -I scripts/verificar_legenda.py entregas/<nome>.mp4`: deteta legenda a piscar.
 - `python3 -I scripts/gerar_sons.py assets/sons`: gera os sons originais.
+- **No Mac da Mariana** (pasta `~/Documents/REELS`, Python 3.9 da Apple, sem Homebrew): correr os
+  scripts Python **sem** `-P`/`-I` (o 3.9 não tem `-P` e o `-I` esconde os pacotes instalados com
+  `--user`). Não há ffmpeg no sistema: os scripts usam `scripts/bin/ffmpeg`, que recorre ao ffmpeg
+  do Remotion. Vídeos novos chegam em `PARA EDITAR/`; os finais vão para `PRONTOS/`.
 
 ## Takes proibidos
 

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Usa o ffmpeg/ffprobe do sistema; se não existir (ex.: Mac sem Homebrew), usa o que
+# vem instalado com o Remotion (node_modules/@remotion/compositor-*).
+n=$(basename "$0")
+aqui="$(cd "$(dirname "$0")" && pwd)"
+p=$(command -v "$n" || true)
+if [ -n "$p" ] && [ "$(cd "$(dirname "$p")" && pwd)" != "$aqui" ]; then exec "$p" "$@"; fi
+raiz="$(cd "$(dirname "$0")/../.." && pwd)"
+for d in "$raiz"/node_modules/@remotion/compositor-*/; do
+  if [ -x "$d$n" ]; then DYLD_LIBRARY_PATH="$d" LD_LIBRARY_PATH="$d" exec "$d$n" "$@"; fi
+done
+echo "$n não encontrado: corre 'npm install' na pasta do projeto." >&2
+exit 127
