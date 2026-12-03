@@ -273,16 +273,16 @@ const Doce: React.FC = () => {
 // Pop-up de Natal do Dia 3: estrelinhas a cintilar no "intenção".
 const ESTRELINHAS: [number, number, number, number][] = [
   // x, y, tamanho, atraso
-  [120, 40, 92, 0],
-  [30, 150, 54, 0.15],
-  [200, 170, 62, 0.3],
-  [10, 10, 34, 0.45],
-  [230, 20, 40, 0.55],
+  [150, 30, 130, 0],
+  [40, 170, 80, 0.15],
+  [250, 190, 90, 0.3],
+  [20, 20, 50, 0.45],
+  [300, 0, 56, 0.55],
 ];
 const Estrelinhas: React.FC = () => {
   const t = useT();
   return (
-    <div style={{ position: "absolute", right: 30, top: 420, width: 300, height: 260, opacity: saida(t, M.fizeste, 0.2), filter: "drop-shadow(0 6px 12px rgba(0,0,0,0.3))" }}>
+    <div style={{ position: "absolute", right: 20, top: 400, width: 380, height: 300, opacity: saida(t, M.fizeste, 0.2), filter: "drop-shadow(0 6px 12px rgba(0,0,0,0.3))" }}>
       {ESTRELINHAS.map(([x, y, tam, atraso], i) => (
         <EstrelinhaPop key={i} x={x} y={y} tam={tam} em={M.intencao + atraso} fase={i} />
       ))}
