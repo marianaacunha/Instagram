@@ -1,6 +1,6 @@
 // Stories "Advento Sem Extremos · Dia 4" (caminhar 10 minutos depois de uma refeição).
-// Animação sem vídeo (ela não conseguiu gravar): texto aprovado a 4 dez., em cenas curtas
-// sobre o verde do Advento, com a janelinha, a grinalda, o rótulo e o pop-up do dia (pinheiro).
+// Animação sem vídeo (ela não conseguiu gravar) com o voice over dela; cenas presas à fala,
+// em frases curtas sobre o verde do Advento, com a janelinha, a grinalda, o rótulo e o pop-up do dia (pinheiro).
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, interpolate, staticFile } from "remotion";
 import { CORES, FONTE_LEGENDA, FONTE_TITULO } from "../../identidade";
@@ -11,16 +11,45 @@ import { Pinheiro } from "../../advento/Pinheiro";
 
 const DIA = 4;
 
-// Cenas (segundos). Cada cena dá tempo de ler com calma.
+// Voice over gravado por ela (originais/advento-dia4-voz.m4a, aprovado a 4 dez.).
+// O áudio começa em CORTE_VOZ (silêncio do início cortado); V = momento de cada palavra no vídeo.
+export const CORTE_VOZ = 3.0;
+const v = (s: number) => s - CORTE_VOZ;
+const V = {
+  janelinha: v(3.24),
+  num: v(4.14),
+  advento: v(4.96),
+  habito: v(6.92),
+  caminhar: v(7.9),
+  depois: v(9.02),
+  naoPrecisa: v(10.78),
+  dezMinutos: v(13.78),
+  mexer: v(15.72),
+  digestao: v(17.6),
+  gerir: v(19.24),
+  dezembro: v(21.62),
+  faz: v(24.28),
+  podeSer: v(26.06),
+  volta: v(26.54),
+  corredor: v(27.6),
+  passear: v(29.3),
+  alguem: v(30.64),
+  melhor: v(31.9),
+  tempo: v(32.64),
+  fizeste: v(34.16),
+  fimFala: v(34.6),
+};
+
+// Cenas (segundos): cada cena começa um pouco antes da frase dela.
 const C = {
-  janela: [0, 3.4],
-  habito: [3.4, 7.6],
-  dez: [7.6, 12.0],
-  corpo: [12.0, 16.6],
-  dezembro: [16.6, 20.6],
-  onde: [20.6, 25.8],
-  alguem: [25.8, 29.8],
-  fecho: [29.8, 33.4],
+  janela: [0, V.habito - 0.1],
+  habito: [V.habito - 0.1, V.naoPrecisa - 0.15],
+  dez: [V.naoPrecisa - 0.15, V.mexer - 0.15],
+  corpo: [V.mexer - 0.15, V.dezembro - 0.15],
+  dezembro: [V.dezembro - 0.15, V.podeSer - 0.15],
+  onde: [V.podeSer - 0.15, V.alguem - 0.15],
+  alguem: [V.alguem - 0.15, V.fizeste - 0.15],
+  fecho: [V.fizeste - 0.15, V.fimFala + 3.2],
 } as const;
 export const DURACAO_TOTAL = C.fecho[1];
 
@@ -115,10 +144,10 @@ const Pegadas: React.FC<{ de: number; ate: number }> = ({ de, ate }) => {
 };
 
 // Relógio que conta de 0 a 10 minutos.
-const Relogio: React.FC<{ de: number }> = ({ de }) => {
+const Relogio: React.FC<{ de: number; ate: number }> = ({ de, ate }) => {
   const t = useT();
   const p = usePopEm(de);
-  const prog = interpolate(t, [de + 0.2, de + 2.0], [0, 1], clamp);
+  const prog = interpolate(t, [de + 0.2, ate], [0, 1], clamp);
   const r = 120;
   const circ = 2 * Math.PI * r;
   return (
@@ -205,12 +234,12 @@ const Rotulo: React.FC = () => {
 
 const Janela: React.FC = () => {
   const t = useT();
-  const [de, ate] = C.janela;
-  const p = usePopEm(de + 0.3);
-  const abre = interpolate(t, [de + 1.1, de + 1.7], [0, 1], clamp);
+  const ate = C.janela[1];
+  const p = usePopEm(V.janelinha);
+  const abre = interpolate(t, [V.num - 0.1, V.num + 0.5], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 50, opacity: saida(t, ate, 0.3) }}>
-      <Pop em={de + 0.2} style={{ marginBottom: 110 }}>
+      <Pop em={V.janelinha} style={{ marginBottom: 110 }}>
         <Pequeno>Janelinha nº {DIA}</Pequeno>
       </Pop>
       <div style={{ transform: `scale(${p}) rotate(2deg)` }}>
@@ -226,7 +255,7 @@ const Janela: React.FC = () => {
           }
         />
       </div>
-      <Pop em={de + 1.8}>
+      <Pop em={V.advento}>
         <Titulo tamanho={88}>Advento Sem Extremos</Titulo>
       </Pop>
     </AbsoluteFill>
@@ -261,9 +290,8 @@ const Fecho: React.FC = () => {
 
 export const AdventoDia4: React.FC = () => {
   const t = useT();
-  const volMusica = interpolate(t, [0, 0.8, DURACAO_TOTAL - 0.8, DURACAO_TOTAL], [0, 0.14, 0.14, 0], clamp);
-  const s = (k: keyof typeof C, d = 0) => C[k][0] + d;
-  return (
+  const volMusica = interpolate(t, [0, 1, V.fimFala, V.fimFala + 0.4, DURACAO_TOTAL - 0.6, DURACAO_TOTAL], [0, 0.03, 0.03, 0.12, 0.12, 0], clamp);
+    return (
     <AbsoluteFill style={{ backgroundColor: NATAL.verde }}>
       <Pontinhos />
       <Em de={0} ate={C.fecho[0]}><GrinaldaTopo /></Em>
@@ -274,14 +302,14 @@ export const AdventoDia4: React.FC = () => {
       <Em de={C.habito[0]} ate={C.habito[1]}>
         <Cena de={C.habito[0]} ate={C.habito[1]} top={600}>
           <Pequeno>O hábito de hoje</Pequeno>
-          <Pop em={s("habito", 0.4)} style={{ marginTop: 30 }}>
+          <Pop em={V.caminhar} style={{ marginTop: 30 }}>
             <PilulaCreme tamanho={92}>caminhar 10 minutos</PilulaCreme>
           </Pop>
-          <Pop em={s("habito", 1.1)} style={{ marginTop: 30 }}>
+          <Pop em={V.depois} style={{ marginTop: 30 }}>
             <Titulo tamanho={76}>depois de uma refeição</Titulo>
           </Pop>
           <div style={{ marginTop: 60 }}>
-            <Pegadas de={s("habito", 1.6)} ate={C.habito[1]} />
+            <Pegadas de={V.depois + 0.4} ate={C.habito[1]} />
           </div>
         </Cena>
       </Em>
@@ -291,9 +319,9 @@ export const AdventoDia4: React.FC = () => {
           <Titulo tamanho={74}>Não precisa de ser</Titulo>
           <Titulo tamanho={74}>longa nem rápida.</Titulo>
           <div style={{ marginTop: 50 }}>
-            <Relogio de={s("dez", 1.2)} />
+            <Relogio de={V.naoPrecisa + 0.6} ate={V.dezMinutos} />
           </div>
-          <Pop em={s("dez", 3.0)} style={{ marginTop: 40 }}>
+          <Pop em={V.dezMinutos} style={{ marginTop: 40 }}>
             <PilulaCreme tamanho={84}>Dez minutos chegam.</PilulaCreme>
           </Pop>
         </Cena>
@@ -303,10 +331,10 @@ export const AdventoDia4: React.FC = () => {
         <Cena de={C.corpo[0]} ate={C.corpo[1]} top={620}>
           <Titulo tamanho={82}>Mexer o corpo</Titulo>
           <Titulo tamanho={82}>depois de comer</Titulo>
-          <Pop em={s("corpo", 0.8)} style={{ marginTop: 50 }}>
+          <Pop em={V.mexer + 1.0} style={{ marginTop: 50 }}>
             <Cartao titulo="AJUDA A">
-              <Check em={s("corpo", 1.2)}>digestão</Check>
-              <Check em={s("corpo", 2.2)}>gerir o açúcar da refeição</Check>
+              <Check em={V.digestao}>digestão</Check>
+              <Check em={V.gerir}>gerir o açúcar da refeição</Check>
             </Cartao>
           </Pop>
         </Cena>
@@ -314,12 +342,12 @@ export const AdventoDia4: React.FC = () => {
 
       <Em de={C.dezembro[0]} ate={C.dezembro[1]}>
         <Cena de={C.dezembro[0]} ate={C.dezembro[1]} top={520}>
-          <PinheiroPop em={s("dezembro", 0.3)} ate={C.dezembro[1]} />
-          <Pop em={s("dezembro", 0.6)} style={{ marginTop: 40 }}>
+          <PinheiroPop em={V.dezembro} ate={C.dezembro[1]} />
+          <Pop em={V.dezembro + 0.3} style={{ marginTop: 40 }}>
             <Titulo tamanho={70}>Em dezembro, com refeições</Titulo>
             <Titulo tamanho={70}>mais compostas,</Titulo>
           </Pop>
-          <Pop em={s("dezembro", 1.8)} style={{ marginTop: 34 }}>
+          <Pop em={V.faz} style={{ marginTop: 34 }}>
             <PilulaCreme tamanho={76}>faz ainda mais sentido.</PilulaCreme>
           </Pop>
         </Cena>
@@ -328,11 +356,11 @@ export const AdventoDia4: React.FC = () => {
       <Em de={C.onde[0]} ate={C.onde[1]}>
         <Cena de={C.onde[0]} ate={C.onde[1]} top={620}>
           <Titulo tamanho={110}>Pode ser:</Titulo>
-          <Pop em={s("onde", 0.5)} style={{ marginTop: 40 }}>
+          <Pop em={V.podeSer + 0.2} style={{ marginTop: 40 }}>
             <Cartao titulo="10 MINUTOS">
-              <Check em={s("onde", 0.9)}>à volta do quarteirão</Check>
-              <Check em={s("onde", 1.9)}>no corredor do trabalho</Check>
-              <Check em={s("onde", 2.9)}>a passear o cão</Check>
+              <Check em={V.volta}>à volta do quarteirão</Check>
+              <Check em={V.corredor}>no corredor do trabalho</Check>
+              <Check em={V.passear}>a passear o cão</Check>
             </Cartao>
           </Pop>
         </Cena>
@@ -341,35 +369,36 @@ export const AdventoDia4: React.FC = () => {
       <Em de={C.alguem[0]} ate={C.alguem[1]}>
         <Cena de={C.alguem[0]} ate={C.alguem[1]} top={600}>
           <Titulo tamanho={100}>Com alguém?</Titulo>
-          <Pop em={s("alguem", 0.9)} style={{ marginTop: 30 }}>
+          <Pop em={V.melhor} style={{ marginTop: 30 }}>
             <PilulaCreme tamanho={88}>Melhor ainda.</PilulaCreme>
           </Pop>
-          <Pop em={s("alguem", 1.7)} style={{ marginTop: 30 }}>
+          <Pop em={V.tempo} style={{ marginTop: 30 }}>
             <Titulo tamanho={68}>É tempo para conversar.</Titulo>
           </Pop>
           <div style={{ marginTop: 40 }}>
-            <Baloes em={s("alguem", 2.1)} />
+            <Baloes em={V.tempo + 0.4} />
           </div>
         </Cena>
       </Em>
 
       <Em de={C.fecho[0]} ate={DURACAO_TOTAL}><Fecho /></Em>
 
-      <Audio src={staticFile("assets/sons/musica-caixinha.wav")} volume={volMusica} loop />
+      <Audio src={staticFile("originais/advento-dia4-voz.m4a")} trimBefore={Math.round(CORTE_VOZ * 30)} />
+      <Audio src={staticFile("assets/sons/musica-caixinha.wav")} volume={volMusica} />
       <Som em={0.05} som="sino" volume={0.3} />
-      <Som em={0.3} som="pop" volume={0.45} />
-      <Som em={1.1} som="brilho" volume={0.3} />
-      <Som em={s("habito", 0.4)} som="pop" volume={0.4} />
-      <Som em={s("dez", 1.2)} som="tique" volume={0.3} />
-      <Som em={s("dez", 3.0)} som="pop" volume={0.4} />
-      <Som em={s("corpo", 1.2)} som="pop" volume={0.35} />
-      <Som em={s("corpo", 2.2)} som="pop" volume={0.35} />
-      <Som em={s("dezembro", 0.3)} som="brilho" volume={0.35} />
-      <Som em={s("dezembro", 1.8)} som="pop" volume={0.35} />
-      {[0.9, 1.9, 2.9].map((d) => (
-        <Som key={d} em={s("onde", d)} som="pop" volume={0.35} />
+      <Som em={V.janelinha} som="pop" volume={0.45} />
+      <Som em={V.num} som="brilho" volume={0.3} />
+      <Som em={V.caminhar} som="pop" volume={0.4} />
+      <Som em={V.naoPrecisa + 0.6} som="tique" volume={0.3} />
+      <Som em={V.dezMinutos} som="pop" volume={0.4} />
+      <Som em={V.digestao} som="pop" volume={0.35} />
+      <Som em={V.gerir} som="pop" volume={0.35} />
+      <Som em={V.dezembro} som="brilho" volume={0.35} />
+      <Som em={V.faz} som="pop" volume={0.35} />
+      {[V.volta, V.corredor, V.passear].map((em) => (
+        <Som key={em} em={em} som="pop" volume={0.35} />
       ))}
-      <Som em={s("alguem", 0.9)} som="pop" volume={0.4} />
+      <Som em={V.melhor} som="pop" volume={0.4} />
       <Som em={C.fecho[0]} som="whoosh" volume={0.3} />
       <Som em={C.fecho[0] + 0.3} som="sino" volume={0.35} />
     </AbsoluteFill>
