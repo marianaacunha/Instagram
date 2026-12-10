@@ -18,6 +18,7 @@ import { AdventoDia6, DURACAO_TOTAL as DURACAO_DIA6 } from "./reels/advento-dia6
 import { AdventoDia7, DURACAO_TOTAL as DURACAO_DIA7 } from "./reels/advento-dia7/AdventoDia7";
 import { AdventoDia8, DURACAO_TOTAL as DURACAO_DIA8 } from "./reels/advento-dia8/AdventoDia8";
 import { AdventoDia9, DURACAO_TOTAL as DURACAO_DIA9 } from "./reels/advento-dia9/AdventoDia9";
+import { AdventoDia10, DURACAO_TOTAL as DURACAO_DIA10 } from "./reels/advento-dia10/AdventoDia10";
 import { DURACAO_EXEMPLO, EXEMPLO_DIA1 } from "./advento/exemploDia1";
 import { Reels } from "./Reels";
 import { CalendarioAdvento } from "./reels/calendario/CalendarioAdvento";
@@ -53,6 +54,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="AdventoDia7" component={AdventoDia7} durationInFrames={Math.round(DURACAO_DIA7 * REELS.fps)} {...base} />
         <Composition id="AdventoDia8" component={AdventoDia8} durationInFrames={Math.round(DURACAO_DIA8 * REELS.fps)} {...base} />
         <Composition id="AdventoDia9" component={AdventoDia9} durationInFrames={Math.round(DURACAO_DIA9 * REELS.fps)} {...base} />
+        <Composition id="AdventoDia10" component={AdventoDia10} durationInFrames={Math.round(DURACAO_DIA10 * REELS.fps)} {...base} />
         <Composition
           id="AdventoDia1-Exemplo"
           component={AdventoDia}
